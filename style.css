@@ -1,0 +1,451 @@
+/* ==========================================================================
+   Apartment 2two — Landing page styles
+   Palette is taken directly from the logo: pure black and pure white,
+   with soft greys derived from them for secondary text and borders.
+   ========================================================================== */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --black: #000000;
+  --ink: #0b0b0b;
+  --white: #ffffff;
+  --grey-100: rgba(255, 255, 255, 0.86);
+  --grey-300: rgba(255, 255, 255, 0.62);
+  --grey-500: rgba(255, 255, 255, 0.42);
+  --line: rgba(255, 255, 255, 0.16);
+  --line-strong: rgba(255, 255, 255, 0.34);
+
+  --font: "Jost", "Century Gothic", "Futura", "Avenir Next", system-ui, sans-serif;
+
+  --radius: 999px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --btn-height: 60px;
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  padding:
+    max(24px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+}
+
+img,
+svg {
+  display: block;
+}
+
+a {
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Screen-reader-only helper text */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Ambient background ---------- */
+/* A very soft white glow that slowly breathes behind the content. */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60vmax 45vmax at 50% 22%, rgba(255, 255, 255, 0.07), transparent 65%),
+    radial-gradient(50vmax 40vmax at 50% 110%, rgba(255, 255, 255, 0.04), transparent 70%);
+  animation: breathe 9s ease-in-out infinite alternate;
+}
+
+@keyframes breathe {
+  from { opacity: 0.7; transform: scale(1); }
+  to   { opacity: 1;   transform: scale(1.06); }
+}
+
+/* ---------- Main card ---------- */
+.card {
+  flex: 1;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px 0 32px;
+}
+
+/* ---------- Brand block ---------- */
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.brand__logo {
+  width: clamp(190px, 56vw, 260px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  /* The logo sits on a black square; "screen" blends it seamlessly
+     into the page so only the white mark remains visible. */
+  mix-blend-mode: screen;
+  margin-bottom: 4px;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.brand__name {
+  font-weight: 300;
+  font-size: clamp(1.75rem, 7.4vw, 2.25rem);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+.brand__accent {
+  font-weight: 500;
+}
+
+.brand__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--grey-300);
+}
+
+/* ---------- Icons ---------- */
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon .fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.icon--pin {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* ---------- Divider ---------- */
+.divider {
+  display: block;
+  width: 44px;
+  height: 1px;
+  margin: 32px auto;
+  background: var(--line-strong);
+}
+
+/* ---------- Buttons ---------- */
+.actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: var(--btn-height);
+  padding: 8px 22px 8px 8px;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+
+.btn__label {
+  flex: 1;
+  text-align: left;
+}
+
+/* Round icon badge on the left of each button */
+.btn__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  transition: transform 0.45s var(--ease);
+}
+
+.btn__icon .icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* Arrow on the right — slides on hover */
+.btn__arrow {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.55;
+  transition: transform 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+
+/* Primary: solid white — the main call to action */
+.btn--primary {
+  background: var(--white);
+  color: var(--black);
+  border: 1px solid var(--white);
+  box-shadow: 0 10px 30px -12px rgba(255, 255, 255, 0.35);
+}
+
+/* Booking.com-inspired "B." mark, rendered in the brand's monochrome */
+.btn__icon--booking {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--black);
+  color: var(--white);
+  font-weight: 500;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.btn__icon--booking .dot {
+  opacity: 0.6;
+}
+
+/* Secondary: outlined — visually one step below the primary */
+.btn--secondary {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--white);
+  border: 1px solid var(--line-strong);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.btn--secondary .btn__icon {
+  border: 1px solid var(--line-strong);
+}
+
+/* Hover states (only on devices that can actually hover) */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn:hover .btn__arrow {
+    opacity: 1;
+    transform: translate(3px, -3px);
+  }
+
+  .btn:hover .btn__icon {
+    transform: rotate(-8deg) scale(1.05);
+  }
+
+  .btn--primary:hover {
+    box-shadow: 0 18px 40px -14px rgba(255, 255, 255, 0.5);
+  }
+
+  .btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--white);
+  }
+}
+
+/* Press feedback */
+.btn:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 0.12s;
+}
+
+/* Keyboard focus */
+.btn:focus-visible,
+.footer a:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+
+/* Ripple created by script.js on tap/click */
+.ripple {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  transform: scale(0);
+  pointer-events: none;
+  animation: ripple 0.65s var(--ease) forwards;
+}
+
+.btn--primary .ripple   { background: rgba(0, 0, 0, 0.12); }
+.btn--secondary .ripple { background: rgba(255, 255, 255, 0.18); }
+
+@keyframes ripple {
+  to { transform: scale(1); opacity: 0; }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  width: 100%;
+  max-width: 420px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--grey-500);
+}
+
+.footer a {
+  color: var(--grey-100);
+  font-weight: 400;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.35s var(--ease), color 0.35s var(--ease);
+}
+
+.footer a:hover {
+  color: var(--white);
+  background-size: 100% 1px;
+}
+
+/* ---------- Entrance animation ---------- */
+/* Elements start hidden only once JS confirms it is running,
+   so the page is always fully visible without JavaScript. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  filter: blur(4px);
+}
+
+.js.is-loaded .reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease),
+    filter 0.9s var(--ease);
+  transition-delay: calc(var(--d, 0) * 110ms + 80ms);
+}
+
+/* Logo gets a slightly gentler, larger entrance */
+.js .brand__logo.reveal {
+  transform: scale(0.94);
+}
+
+.js.is-loaded .brand__logo.reveal {
+  transform: none;
+  transition-duration: 1.2s;
+}
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 768px) {
+  body {
+    padding-top: 40px;
+  }
+
+  .brand__logo {
+    width: 280px;
+  }
+
+  .brand__location {
+    font-size: 0.8rem;
+  }
+
+  .divider {
+    margin: 36px auto;
+  }
+
+  :root {
+    --btn-height: 64px;
+  }
+}
+
+/* ---------- Short screens (landscape phones) ---------- */
+@media (max-height: 560px) and (orientation: landscape) {
+  .brand__logo { width: 150px; }
+  .divider     { margin: 20px auto; }
+  .card        { padding-bottom: 20px; }
+}
+
+/* ---------- Very small phones ---------- */
+@media (max-width: 340px) {
+  .btn         { font-size: 0.92rem; gap: 10px; padding-right: 16px; }
+  .btn__icon   { width: 40px; height: 40px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .js .reveal {
+    transform: none;
+    filter: none;
+  }
+}
