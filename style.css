@@ -216,6 +216,22 @@ a {
   text-align: left;
 }
 
+/* Booking options row: Booking.com + Airbnb.
+   Stacked on phones, side by side from 640px up. */
+.actions__row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.actions__row .btn {
+  min-width: 0; /* lets grid cells shrink without overflowing */
+}
+
+.actions__row .btn__label {
+  white-space: nowrap;
+}
+
 /* Round icon badge on the left of each button */
 .btn__icon {
   flex-shrink: 0;
@@ -269,6 +285,18 @@ a {
 
 .btn__icon--booking .dot {
   opacity: 0.6;
+}
+
+/* Airbnb mark — same black badge as the Booking.com "B." */
+.btn__icon--airbnb {
+  background: var(--black);
+  color: var(--white);
+}
+
+.btn__icon--airbnb .icon {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.7;
 }
 
 /* Secondary: outlined — visually one step below the primary */
@@ -396,6 +424,25 @@ a {
 .js.is-loaded .brand__logo.reveal {
   transform: none;
   transition-duration: 1.2s;
+}
+
+/* ---------- Side-by-side booking buttons ---------- */
+@media (min-width: 640px) {
+  .card,
+  .footer {
+    max-width: 560px;
+  }
+
+  .actions__row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Center the Instagram button under the pair at the original width */
+  .btn--secondary {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
 }
 
 /* ---------- Larger screens ---------- */
